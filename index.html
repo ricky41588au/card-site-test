@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Best card to use</title><meta name="description" content="Pick the cards you hold, say what you are buying, and see which card earns the most."><meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="Canadian credit card rewards helper. A person picks the cards they hold, types what they are about to buy in a chat box, and sees which card earns the most points or cash back, a comparison table of all their cards with the gain difference, a points summary and suggestions. Also has a guide to browse every card and store membership, with fees, promotions, pros and cons. Steel grey, black and red layout with card strips. Similar to a wallet optimizer or points calculator.">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--panel:light-dark(#d5dbe0,#23282d);--ink:light-dark(#0b0c0d,#f2f4f5);--soft:light-dark(#4a5258,#a9b2b9);--line:light-dark(#b9c1c7,#3b4249);--field:light-dark(#fff,#16191c);--red:light-dark(#cf1d13,#ff6a5e);--mine:light-dark(#0b0c0d,#e9edf0);--mineink:light-dark(#fff,#0b0c0d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}:root[data-look=light]{color-scheme:light}:root[data-look=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.08;margin:0;font-weight:700}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:clamp(25px,3.4vw,34px)}h3{font-size:18px;line-height:1.25}
+p{margin:0;max-width:68ch}small,.s{font-size:14px;color:var(--soft)}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}.in{max-width:1120px;margin:auto;display:grid;gap:18px}
+.panel{background:var(--panel)}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--field);padding:8px 14px}
+input,select{font-size:16px}button{cursor:pointer;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.go{background:var(--mine);color:var(--mineink);border-color:var(--mine)}
+.link{border:0;background:none;padding:8px 4px;text-decoration:underline;text-underline-offset:3px;font-weight:500}
+#wallet{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity}
+.card{flex:0 0 218px;display:grid;gap:4px;align-content:start;scroll-snap-align:start;position:relative}.card>b{font:600 17px/1.2 "Inter Tight",Inter,sans-serif;margin-top:6px}
+.card button{position:absolute;top:4px;right:4px;min-height:36px;width:36px;padding:0;border-radius:50%;font-size:20px;line-height:1}
+.pic{display:block;width:100%;aspect-ratio:1.586;object-fit:contain;border-radius:10px}.mid{width:132px;border-radius:8px;flex:none}.tiny{width:52px;border-radius:4px;margin-bottom:4px;flex:none}.tiny,.mid{object-position:left center}
+.drawn{background:var(--c);color:#fff;padding:12px;display:flex;flex-direction:column;justify-content:space-between;font-size:15px;line-height:1.15;overflow:hidden}.drawn i{font-style:normal;align-self:flex-end;font-size:14px}.drawn.mid{font-size:13px;padding:9px}.drawn.mid i{font-size:13px}.drawn.tiny{padding:0}.drawn.tiny>*{display:none}
+.lead{display:flex;gap:14px;align-items:center}.hit{display:flex;gap:12px;align-items:center}.hit .tiny{margin:0}
+.empty{border:2px dashed var(--soft);border-radius:12px;padding:22px;width:100%}
+#find{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px}#q{width:100%}
+#hits{max-height:330px;overflow:auto;background:var(--field);border:1px solid var(--line);border-radius:8px}
+#hits label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;padding:10px 14px;align-items:center;border-bottom:1px solid var(--line);cursor:pointer;min-height:48px}
+input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--red);margin:0}
+.tag{font-size:13px;border:1px solid currentColor;border-radius:4px;padding:0 6px;color:var(--soft);white-space:nowrap}
+#log{display:grid;gap:14px}.me{justify-self:end;background:var(--mine);color:var(--mineink);padding:10px 16px;border-radius:16px 16px 4px 16px;max-width:85%;overflow-wrap:anywhere}
+.bot{border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:clamp(14px,2.4vw,24px);display:grid;gap:16px}
+.tot{display:flex;flex-wrap:wrap;gap:8px 36px;align-items:flex-end}.big{font-size:clamp(34px,6vw,56px)}.big.red{color:var(--red)}
+.buy{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:8px}
+.win{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;align-items:baseline}.win strong{font:700 20px/1.2 "Inter Tight",Inter,sans-serif}
+.cmp td:nth-child(n+2),.cmp th:nth-child(n+2){text-align:right}.cmp td:last-child,.cmp th:last-child{padding-right:0;font-weight:600;white-space:nowrap}.cmp .top td{background:var(--panel)}.cmp .top td:first-child{font-weight:600}.cmp td:first-child,.cmp th:first-child{padding-left:8px}.cmp td:last-child,.cmp th:last-child{padding-right:8px}
+summary{cursor:pointer;min-height:32px;font-weight:500}ul{margin:0;padding-left:20px;display:grid;gap:6px;max-width:72ch}
+#say,#fu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}#talk{display:grid;gap:14px;scroll-margin-top:12px}#talk:not(:has(.me)){display:none}#chips button{min-height:44px;font-weight:500;font-size:14px;border-radius:22px}#past{border-top:1px solid var(--line);padding-top:10px}#past summary{min-height:44px;font-size:20px;line-height:44px}#hist{list-style:none;padding:0;max-width:none;gap:0;margin-top:8px}#hist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line)}#hist button[data-open]{display:grid;gap:2px;text-align:left;border:0;background:none;padding:12px 0;border-radius:4px;overflow-wrap:anywhere}#hist button[data-open]:hover b{text-decoration:underline}#hist b{font-weight:600}#say input{min-height:54px;border:2px solid var(--ink)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600}
+.offers{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 28px}.offer{border-top:2px solid var(--ink);padding:12px 0 20px;display:grid;gap:4px;align-content:start}.soon{color:var(--red);font-weight:500;font-size:14px}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px 32px}.pt{display:grid;gap:8px;align-content:start}.pt .row input{width:130px}.pt .row input.c{width:90px}.pt .goal{margin:0;font-weight:600}.pt .goal:empty{display:none}.pt dl{margin:0}.pt dt{font-weight:600;font-size:14px;margin-top:8px}.pt dd{margin:2px 0 0;font-size:15px;line-height:1.45}
+#cheat th:first-child{position:sticky;left:0;z-index:1;background:var(--panel);min-width:130px;width:18%}#cheat td,#cheat thead th+th{min-width:142px}#cheat td,#cheat th{padding-left:10px}#cheat th:first-child{padding-left:0}#cheat tbody th{font-weight:500}#cheat td{font-variant-numeric:tabular-nums}#cheat td b{font-weight:500}#cheat .best{background:var(--field)}#cheat .best b{font-weight:700}#cheat thead .s{font-weight:400}.flag{font-size:13px;font-weight:600;margin-left:8px;padding:1px 7px;border-radius:4px;background:var(--mine);color:var(--mineink)}
+#memd{border-top:1px solid var(--line);padding-top:10px}#memd summary{min-height:44px;font-size:20px;line-height:44px}#mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:2px 24px;margin:10px 0 14px}.mem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:10px 0;cursor:pointer;line-height:1.35}.mem b{font-weight:600}.scan{display:flex;flex-wrap:wrap;gap:4px 18px}.scan b{font-weight:600}
+#nav{padding:10px max(5vw,16px);gap:4px 22px;border-bottom:1px solid var(--line)}#nav a,#set summary{white-space:nowrap}#nav a{padding:10px 0;font-weight:600;text-decoration:none;border-bottom:3px solid transparent}#nav a[aria-current]{border-color:var(--red)}
+#nav a:last-of-type{margin-right:auto}#set{position:relative}#set summary{list-style:none;padding:10px 0;font-weight:600;min-height:44px}#set summary::-webkit-details-marker{display:none}#set fieldset{position:absolute;right:0;top:100%;z-index:5;width:220px;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:12px 16px;display:grid}#set legend{float:left;font-weight:600;padding:0}#set label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}#set input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--red)}
+#gbox h2{font-size:24px;margin-top:14px}#gbox h1:focus{outline:0}#gbox table{max-width:680px}#gbox .offers{margin-top:4px}.ghead{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}.ghead>div{display:grid;gap:14px}.ghead .drawn{font-size:20px}.gfacts{display:flex;flex-wrap:wrap;gap:12px 32px}.gfacts>div{display:grid;max-width:220px;align-content:start}.gfacts b{font:700 24px/1.2 "Inter Tight",Inter,sans-serif}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px 40px;align-items:start}.two h2{margin-bottom:10px}.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:0 36px}.grow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}.grow.plain{grid-template-columns:minmax(0,1fr)}.grow>span:not(.pic):not(.gval){display:grid;gap:2px}.grow b{font-weight:600}.grow:hover b{text-decoration:underline}.grow .mid{width:92px}.gval{font-weight:600;text-align:right;max-width:104px;font-size:14px}
+.glinks{gap:8px}.glinks a{border:1px solid var(--line);border-radius:22px;padding:9px 16px;text-decoration:none;font-size:14px;font-weight:500}.glinks a:hover{border-color:var(--ink)}#gfind{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px}#gmore{justify-self:start}
+@media(max-width:900px){#gfind{grid-template-columns:1fr 1fr}#gq{grid-column:1/-1}#gs{grid-column:1/-1}}.grow .mid{object-position:center}@media(max-width:600px){#nav{gap:4px 18px}#nav a,#set summary{font-size:15px}.grow{grid-template-columns:auto minmax(0,1fr)}.gval{grid-column:2;text-align:left;max-width:none;margin-top:-10px}.ghead{grid-template-columns:1fr}.ghead>.pic{max-width:240px}}
+[hidden]{display:none!important}
+@media(max-width:600px){#cheat th:first-child{min-width:98px}#cheat td,#cheat thead th+th{min-width:122px}#find{grid-template-columns:1fr 1fr}#q{grid-column:1/-1}table{font-size:14px}.cmp{font-size:13px}.cmp td,.cmp th{padding-right:8px}.cmp .s{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style><script src="look.js"></script></head><body><p style="margin:0;padding:8px 16px;background:#7a4a00;color:#fff;font-size:14px;text-align:center">Test version. Not affiliated with any bank. Check rates and offers with the issuer.</p>
+<nav id="nav" class="row" aria-label="Site"><a href="#top" aria-current="page">Which card?</a><a href="/card-site-test/guide/">Card guide</a><details id="set"><summary>Settings</summary><fieldset><legend>Background</legend><label><input type="radio" name="look" value="light">Light</label><label><input type="radio" name="look" value="dark">Dark</label><label><input type="radio" name="look" value="">Match my device</label></fieldset></details></nav>
+<main id="guide" hidden><section class="band"><div class="in" id="gbox"></div></section></main>
+<main id="tool">
+<section class="band panel"><div class="in">
+ <div><h1>Which card should you use?</h1><p style="margin-top:10px">Pick the cards you hold, then say what you're buying. No card numbers or bank logins.</p></div>
+ <div class="row" style="justify-content:space-between"><h2 style="font-size:22px">Your cards</h2><button class="link" id="clear">Clear cards</button></div>
+ <div id="wallet"></div>
+ <small id="sampleNote">These three cards, the PC Optimum membership and the first question are examples. Replace them with your own.</small>
+ <div id="find"><input id="q" type="search" placeholder="Add a card: try Cobalt, TD or cash back" aria-label="Search all cards"><select id="fi" aria-label="Issuer"></select><select id="ft" aria-label="Card type"></select></div>
+ <div id="hits" hidden></div>
+ <details id="memd"><summary><b>Your memberships</b> <span class="s" id="memn"></span></summary>
+ <p class="s">Store loyalty cards, such as PC Optimum at Shoppers. Tick the ones you have and we add their points on top of your credit card.</p>
+ <div id="mem"></div>
+ <label class="row s">Gas price used to estimate litres: $<input id="gas" inputmode="decimal" style="width:84px" aria-label="Gas price per litre"> a litre</label></details>
+</div></section>
+<section class="band"><div class="in">
+ <h2>What are you buying?</h2>
+ <p>Each question starts its own conversation. Ask follow-ups under the answer.</p>
+ <form id="say"><input id="msg" autocomplete="off" placeholder="$80 at Shoppers, $60 gas at Esso" aria-label="New question: what are you going to buy?"><button class="go">Ask</button></form>
+ <div id="talk"><div id="log" aria-live="polite"></div>
+ <div id="chips" class="row"><button>Why this card?</button><button>Should I wait for a promotion?</button><button>How do I use these points?</button></div>
+ <form id="fu"><input id="fq" autocomplete="off" placeholder="Ask about this purchase: what if it’s $200?" aria-label="Follow-up about this purchase"><button>Send</button></form></div>
+ <div class="row"><span class="s">Rank by</span><select id="by" aria-label="Rank by"><option value="value">Dollar value (recommended)</option><option value="points">Number of points</option></select></div>
+ <details id="past" open><summary><b>History</b> <span class="s" id="pastn"></span></summary><p class="s">Open one to keep asking about it. Answers use the cards you have picked now.</p><ul id="hist"></ul><button class="link" id="wipe">Clear history</button></details>
+</div></section>
+<section class="band panel"><div class="in"><h2>Your best card for everything</h2><p>All your cards side by side, showing what a $100 purchase earns, before any caps are used up. Point values are estimates. If your cards don't all fit, scroll the table sideways.</p><div class="scroll" tabindex="0" role="region" aria-label="Your cards compared"><table id="cheat"></table></div></div></section>
+<section class="band"><div class="in"><h2>How and when to use your points</h2><p>Enter a balance to see what it is worth and what it gets you today. Change the cents per point if you usually do better or worse. Rules were read on December 25, 2026, many from independent guides, so check the program before you redeem.</p><div class="pts" id="pts"></div></div></section>
+<section class="band panel"><div class="in"><h2>Points promotions</h2><p>Bonus points and better redemptions for the cards and memberships you picked. Offers sent only to you are in the store’s app. To count one, add it to your question, such as "$80 at Shoppers with 20x". <span id="dealn"></span></p><div class="offers" id="deals"></div><h2>Card welcome offers</h2><p>For new cardholders. Offers past their last day are hidden automatically. Check the issuer's page before applying.</p>
+ <div class="row"><select id="oi" aria-label="Offer issuer"></select><select id="ot" aria-label="Offer card type"></select><select id="os" aria-label="Sort offers"><option value="end">Ending soonest</option><option value="fee">Lowest fee</option><option value="n">Issuer A to Z</option></select><span class="s" id="oc"></span></div>
+ <div class="offers" id="offers"></div><button id="more" style="justify-self:start">Show all offers</button></div></section>
+<section class="band"><div class="in"><h2>What is covered</h2><p id="cov"></p>
+ <details><summary>Cards listed but not ranked yet</summary><p class="s" id="gaps" style="margin-top:8px"></p></details>
+ <details><summary>How the ranking works</summary><ul style="margin-top:8px">
+ <li>Rewards are the card's rate for that category or store, converted to dollars. No card pays this site, so nothing is ranked by commission.</li>
+ <li>Point values are estimates. Most come from Prince of Travel's published valuations; others come from the issuer's own examples. Values for MBNA, Brim and Coast Capital points are our own estimate.</li>
+ <li>Caps are treated as unused. If you have already hit a monthly or yearly cap, the result will be lower.</li>
+ <li>A foreign purchase subtracts the card's foreign transaction fee, assumed to be 2.5% unless the issuer says otherwise.</li>
+ <li>Stores decide how they are coded. Costco and Walmart are not treated as grocery stores.</li>
+ <li>Cards marked "base rate assumed" show category rates from the issuer, but we did not find the everywhere-else rate on the page we read.</li></ul></details>
+ <p class="s">Card facts were read on December 24, 2026 and can change at any time. This is a first version for testing, not financial advice. Pay the full balance each month: interest costs far more than any reward earns.</p></div></section>
+</main>
+<script src="cards.js"></script><script src="members.js"></script><script src="pics.js"></script><script src="guide.js"></script><script src="promos.js"></script><script src="engine.js"></script><script src="chat.js"></script><script src="pages.js"></script><script src="app.js"></script><script src="browse.js"></script>
+</body></html>
